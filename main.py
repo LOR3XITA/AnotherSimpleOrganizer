@@ -1,14 +1,21 @@
 from tkinter import *
 from functions import *
+import sys
+import os
+
+def resource_path(relative_path):
+    if hasattr(sys, '_MEIPASS'):
+        return os.path.join(sys._MEIPASS, relative_path)
+    return os.path.join(os.path.abspath("."), relative_path)
 
 mainwindow = Tk()
 mainwindow.geometry("400x100")
 mainwindow.title("AnotherSimpleOrganizer by LOR3XITA")
 
-icon = PhotoImage(file="AnotherSimpleOrganizer\ICON.png")
-LightModeIcon = PhotoImage(file="AnotherSimpleOrganizer\LIGHTMODE.PNG")
-DarkModeIcon = PhotoImage(file="AnotherSimpleOrganizer\DARKMODE.png")
-mainwindow.iconphoto(True, icon)
+icon = PhotoImage(file=resource_path("ICON.png"))
+LightModeIcon = PhotoImage(file=resource_path("LIGHTMODE.PNG"))
+DarkModeIcon = PhotoImage(file=resource_path("DARKMODE.png"))
+
 
 DarkMode = False
 directory = None
